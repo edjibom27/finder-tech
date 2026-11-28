@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep catalog fixtures and category-specific specifications in a separate browser-safe data module so live catalog data can replace demos without rebuilding page components.
+- Keep frontend preview state in a shared React provider; only the requested cart persists locally, and never store internal sourcing data in browser modules.
+- Admin screens are explicitly non-sensitive previews until server-side roles and persistence are connected; never imitate secure authorization with client visibility.
